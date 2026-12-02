@@ -1,0 +1,238 @@
+{
+  "manifest_version": 3,
+  "name": "Decky TV Hub",
+  "version": "2.2.0",
+  "description": "Controller-first TV and video launcher for Steam Deck Gaming Mode: local and world live TV, Multiview, cloud gaming and always-on pop-up and ad blocking.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0h4JdcuP00AYkMFK7NqqbFQUrKF/XIxTPK4fYQFb+PRPTTAqt6lUKLInq/KtdQcoLX1x4Tz+8Z/w0tbGFT6VugHFeOzjgTDwVy5Yphf2yAgY68+hvjpJQkdE/lY1cBUpuq1fY8R8YuFK0PmIHuhFmIr3vPqmzb4Wq1r+bBUu4QCGCefbpRI/ZiwCko7AUbVYjPRE9JS4z6JaY/mgetWCjGxr86qOgoO5trVamifpqZz3nO3m23zzZkT0mvxJqrAVO+ADWIzVmQCfMFXnTyy5C/9JfchFWRPvv4HEtN9BmYu4Zn9TSSQX7AiBBPJcIyLccchH+YxFc4IQuIFoHw+GHwIDAQAB",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "webNavigation",
+    "scripting",
+    "downloads",
+    "alarms",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "adblock",
+        "enabled": true,
+        "path": "rules/adblock.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "popup-guard.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "shield.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "nav.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "exclude_matches": [
+        "*://bbc.co.uk/*",
+        "*://*.bbc.co.uk/*",
+        "*://bbc.com/*",
+        "*://*.bbc.com/*",
+        "*://youtube.com/*",
+        "*://*.youtube.com/*",
+        "*://google.com/*",
+        "*://*.google.com/*",
+        "*://google.co.uk/*",
+        "*://*.google.co.uk/*",
+        "*://itv.com/*",
+        "*://*.itv.com/*",
+        "*://itvx.com/*",
+        "*://*.itvx.com/*",
+        "*://channel4.com/*",
+        "*://*.channel4.com/*",
+        "*://stv.tv/*",
+        "*://*.stv.tv/*",
+        "*://channel5.com/*",
+        "*://*.channel5.com/*",
+        "*://u.co.uk/*",
+        "*://*.u.co.uk/*",
+        "*://uktvplay.co.uk/*",
+        "*://*.uktvplay.co.uk/*",
+        "*://pluto.tv/*",
+        "*://*.pluto.tv/*",
+        "*://samsungtvplus.com/*",
+        "*://*.samsungtvplus.com/*",
+        "*://plex.tv/*",
+        "*://*.plex.tv/*",
+        "*://rakuten.tv/*",
+        "*://*.rakuten.tv/*",
+        "*://tubitv.com/*",
+        "*://*.tubitv.com/*",
+        "*://sky.com/*",
+        "*://*.sky.com/*",
+        "*://gbnews.com/*",
+        "*://*.gbnews.com/*",
+        "*://aljazeera.com/*",
+        "*://*.aljazeera.com/*",
+        "*://france24.com/*",
+        "*://*.france24.com/*",
+        "*://dw.com/*",
+        "*://*.dw.com/*",
+        "*://euronews.com/*",
+        "*://*.euronews.com/*",
+        "*://cbsnews.com/*",
+        "*://*.cbsnews.com/*",
+        "*://abcnews.go.com/*",
+        "*://*.abcnews.go.com/*",
+        "*://abcnews.com/*",
+        "*://*.abcnews.com/*",
+        "*://nbcnews.com/*",
+        "*://*.nbcnews.com/*",
+        "*://livenowfox.com/*",
+        "*://*.livenowfox.com/*",
+        "*://nasa.gov/*",
+        "*://*.nasa.gov/*",
+        "*://twitch.tv/*",
+        "*://*.twitch.tv/*",
+        "*://apple.com/*",
+        "*://*.apple.com/*",
+        "*://microsoftonline.com/*",
+        "*://*.microsoftonline.com/*",
+        "*://live.com/*",
+        "*://*.live.com/*",
+        "*://xbox.com/*",
+        "*://*.xbox.com/*",
+        "*://xboxlive.com/*",
+        "*://*.xboxlive.com/*",
+        "*://microsoft.com/*",
+        "*://*.microsoft.com/*",
+        "*://geforcenow.com/*",
+        "*://*.geforcenow.com/*",
+        "*://nvidia.com/*",
+        "*://*.nvidia.com/*",
+        "*://amazon.com/*",
+        "*://*.amazon.com/*",
+        "*://amazon.co.uk/*",
+        "*://*.amazon.co.uk/*",
+        "*://boosteroid.com/*",
+        "*://*.boosteroid.com/*",
+        "*://blacknut.com/*",
+        "*://*.blacknut.com/*"
+      ],
+      "js": [
+        "cleaner.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "prefs.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "recorder.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.xbox.com/*",
+        "*://play.geforcenow.com/*",
+        "*://*.luna.amazon.com/*",
+        "*://luna.amazon.com/*",
+        "*://luna.amazon.co.uk/*",
+        "*://*.boosteroid.com/*",
+        "*://boosteroid.com/*",
+        "*://*.blacknut.com/*"
+      ],
+      "js": [
+        "cloud.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "tile.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.js",
+        "launcher.css",
+        "fonts/*"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}

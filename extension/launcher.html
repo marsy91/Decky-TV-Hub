@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decky TV Hub</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-scan" aria-hidden="true"></div>
+
+  <header>
+    <div class="brand">
+      <img class="logo" src="icons/icon-128.png" alt="">
+      <div>
+        <h1>Decky<span>//</span>TV Hub</h1>
+        <div class="sub">Media terminal v2.2</div>
+      </div>
+    </div>
+    <nav id="tabs" role="tablist"></nav>
+    <div class="right">
+      <div class="hud">
+        <div class="stat"><span>Shield</span><b class="ok" id="shield">On</b></div>
+        <div class="stat" id="sleep-wrap" hidden><span>Sleep</span><b id="sleep">--</b></div>
+        <div class="stat"><span>Date</span><b id="date">--</b></div>
+        <div class="stat"><span>Net</span><b id="net">--</b></div>
+        <div class="stat" id="batt-wrap" hidden><span>Power</span><b id="batt">--</b></div>
+      </div>
+      <span id="clock">--:--</span>
+      <button id="phone-btn" class="pill" aria-label="Send to Deck">📲 Phone</button>
+      <button id="search-btn" class="pill" aria-label="Search">⌕ Search</button>
+      <button id="quit" class="pill">Quit</button>
+    </div>
+  </header>
+
+  <div id="details" class="details" aria-live="polite"></div>
+
+  <main id="panel"></main>
+
+  <footer id="hints"></footer>
+
+  <div id="toast" role="status" hidden></div>
+
+  <!-- Add / edit a site -->
+  <div id="editor" class="overlay" hidden>
+    <form id="form" class="card" autocomplete="off">
+      <h2 id="editor-title">Add site</h2>
+      <label>Name
+        <input id="f-name" type="text" placeholder="e.g. My videos" maxlength="40">
+      </label>
+      <label>Address
+        <input id="f-url" type="text" inputmode="url" placeholder="e.g. youtube.com" spellcheck="false">
+      </label>
+      <p id="f-error" role="alert"></p>
+      <div class="row">
+        <button type="submit" class="pill primary">Save</button>
+        <button type="button" id="f-shield" class="pill">Shield: On</button>
+        <button type="button" id="f-lock" class="pill">Lock: Off</button>
+        <button type="button" id="f-delete" class="pill danger">Delete</button>
+        <button type="button" id="f-cancel" class="pill">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Search everything -->
+  <div id="search" class="overlay" hidden>
+    <div class="card wide">
+      <h2>Search</h2>
+      <input id="s-input" type="search" placeholder="Channel, site or country…" spellcheck="false" autocomplete="off">
+      <div id="s-results" class="grid compact"></div>
+      <p id="s-empty" class="empty" hidden>No matches.</p>
+    </div>
+  </div>
+
+  <!-- Y: options for the highlighted tile -->
+  <div id="options" class="overlay" hidden>
+    <div class="card options-card">
+      <h2 id="opt-title">Options</h2>
+      <p id="opt-sub" class="opt-sub"></p>
+      <div id="opt-items" class="opt-items"></div>
+    </div>
+  </div>
+
+  <!-- Send to Deck -->
+  <div id="phone" class="overlay" hidden>
+    <div class="card phone-card">
+      <h2>📲 Send to Deck</h2>
+      <div id="phone-body"></div>
+    </div>
+  </div>
+
+  <!-- Parental PIN pad -->
+  <div id="pinpad" class="overlay" hidden>
+    <div class="card pin">
+      <h2 id="pin-title">Enter PIN</h2>
+      <div id="pin-dots" class="pin-dots"></div>
+      <p id="pin-msg" class="pin-msg"></p>
+      <div id="pin-keys" class="pin-keys"></div>
+    </div>
+  </div>
+
+  <script src="nav.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="countries.js"></script>
+  <script src="worldtv-data.js"></script>
+  <script src="home-tab.js"></script>
+  <script src="worldtv-tab.js"></script>
+  <script src="local-tab.js"></script>
+  <script src="settings-tab.js"></script>
+  <script src="launcher.js"></script>
+</body>
+</html>

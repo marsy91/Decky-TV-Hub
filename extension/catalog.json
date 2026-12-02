@@ -1,0 +1,664 @@
+{
+  "checked": "2026-12-02",
+  "tabs": [
+    {
+      "id": "iplayer",
+      "title": "iPlayer",
+      "sections": [
+        {
+          "title": "iPlayer",
+          "items": [
+            {
+              "name": "iPlayer home",
+              "url": "https://www.bbc.co.uk/iplayer",
+              "note": "Programmes & box sets"
+            },
+            {
+              "name": "TV guide",
+              "url": "https://www.bbc.co.uk/iplayer/guide",
+              "note": "What's on now"
+            },
+            {
+              "name": "Films",
+              "url": "https://www.bbc.co.uk/iplayer/browse/films",
+              "note": "Films on iPlayer"
+            }
+          ]
+        },
+        {
+          "title": "Live channels",
+          "items": [
+            {
+              "name": "BBC One",
+              "url": "https://www.bbc.co.uk/iplayer/live/bbcone",
+              "note": "Live"
+            },
+            {
+              "name": "BBC Two",
+              "url": "https://www.bbc.co.uk/iplayer/live/bbctwo",
+              "note": "Live"
+            },
+            {
+              "name": "BBC Three",
+              "url": "https://www.bbc.co.uk/iplayer/live/bbcthree",
+              "note": "Live"
+            },
+            {
+              "name": "BBC Four",
+              "url": "https://www.bbc.co.uk/iplayer/live/bbcfour",
+              "note": "Live"
+            },
+            {
+              "name": "BBC News",
+              "url": "https://www.bbc.co.uk/iplayer/live/bbcnews",
+              "note": "Live"
+            },
+            {
+              "name": "BBC Parliament",
+              "url": "https://www.bbc.co.uk/iplayer/live/bbcparliament",
+              "note": "Live"
+            },
+            {
+              "name": "CBBC",
+              "url": "https://www.bbc.co.uk/iplayer/live/cbbc",
+              "note": "Live"
+            },
+            {
+              "name": "CBeebies",
+              "url": "https://www.bbc.co.uk/iplayer/live/cbeebies",
+              "note": "Live"
+            },
+            {
+              "name": "BBC Scotland",
+              "url": "https://www.bbc.co.uk/iplayer/live/bbcscotland",
+              "note": "Live"
+            },
+            {
+              "name": "BBC ALBA",
+              "url": "https://www.bbc.co.uk/iplayer/live/bbcalba",
+              "note": "Live"
+            },
+            {
+              "name": "S4C",
+              "url": "https://www.bbc.co.uk/iplayer/live/s4c",
+              "note": "Live"
+            }
+          ]
+        }
+      ],
+      "footnote": "UK only. Needs a free BBC account and a TV licence."
+    },
+    {
+      "id": "youtube",
+      "title": "YouTube",
+      "sections": [
+        {
+          "title": "YouTube",
+          "items": [
+            {
+              "name": "YouTube home",
+              "url": "https://www.youtube.com/",
+              "note": "Recommended"
+            },
+            {
+              "name": "Subscriptions",
+              "url": "https://www.youtube.com/feed/subscriptions",
+              "note": "Followed channels"
+            },
+            {
+              "name": "Trending",
+              "url": "https://www.youtube.com/feed/trending",
+              "note": "Popular now"
+            },
+            {
+              "name": "Live now",
+              "url": "https://www.youtube.com/channel/UC4R8DWoMoI7CAwX8_LjQHig",
+              "note": "Live streams"
+            },
+            {
+              "name": "Gaming",
+              "url": "https://www.youtube.com/gaming",
+              "note": "Games & streams"
+            }
+          ]
+        },
+        {
+          "title": "24/7 live news on YouTube",
+          "items": [
+            {
+              "name": "Sky News",
+              "url": "https://www.youtube.com/@SkyNews/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "GB News",
+              "url": "https://www.youtube.com/@GBNewsOnline/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "Al Jazeera English",
+              "url": "https://www.youtube.com/@aljazeeraenglish/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "France 24 English",
+              "url": "https://www.youtube.com/@France24_en/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "DW News",
+              "url": "https://www.youtube.com/@dwnews/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "Euronews",
+              "url": "https://www.youtube.com/@euronews/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "ABC News (US)",
+              "url": "https://www.youtube.com/@ABCNews/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "NBC News",
+              "url": "https://www.youtube.com/@NBCNews/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "CBS News",
+              "url": "https://www.youtube.com/@CBSNews/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "LiveNOW from FOX",
+              "url": "https://www.youtube.com/@LiveNOWFOX/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "ABC News Australia",
+              "url": "https://www.youtube.com/@ABCNewsAustralia/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "NHK World Japan",
+              "url": "https://www.youtube.com/@NHKWORLDJAPAN/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "TRT World",
+              "url": "https://www.youtube.com/@TRTWorld/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "WION",
+              "url": "https://www.youtube.com/@WION/live",
+              "note": "Live stream",
+              "live": true
+            },
+            {
+              "name": "NASA",
+              "url": "https://www.youtube.com/@NASA/live",
+              "note": "Live from space",
+              "live": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "free-tv",
+      "title": "Live TV",
+      "sections": [
+        {
+          "title": "UK channels (free, UK only)",
+          "items": [
+            {
+              "name": "ITV1",
+              "url": "https://www.itv.com/watch?channel=itv",
+              "note": "ITVX live · free account"
+            },
+            {
+              "name": "ITVX",
+              "url": "https://www.itv.com/",
+              "note": "All ITV channels & shows"
+            },
+            {
+              "name": "Channel 4",
+              "url": "https://www.channel4.com/now/c4",
+              "note": "Live · free account"
+            },
+            {
+              "name": "STV",
+              "url": "https://player.stv.tv/live",
+              "note": "Live · free account"
+            },
+            {
+              "name": "Channel 5",
+              "url": "https://www.channel5.com/",
+              "note": "5 live & on demand"
+            },
+            {
+              "name": "U (UKTV)",
+              "url": "https://u.co.uk/",
+              "note": "Dave, Gold, W & more"
+            }
+          ]
+        },
+        {
+          "title": "Free streaming channels",
+          "items": [
+            {
+              "name": "Pluto TV",
+              "url": "https://pluto.tv/live-tv",
+              "note": "Hundreds of free channels"
+            },
+            {
+              "name": "Samsung TV Plus",
+              "url": "https://www.samsungtvplus.com/",
+              "note": "Free channels, no account"
+            },
+            {
+              "name": "Plex Live TV",
+              "url": "https://watch.plex.tv/live-tv",
+              "note": "Free channels"
+            },
+            {
+              "name": "Rakuten TV",
+              "url": "https://www.rakuten.tv/uk",
+              "note": "Free films & channels"
+            },
+            {
+              "name": "Tubi",
+              "url": "https://tubitv.com/live",
+              "note": "Free live TV · US only"
+            }
+          ]
+        },
+        {
+          "title": "News channels (official live streams)",
+          "items": [
+            {
+              "name": "Sky News",
+              "url": "https://news.sky.com/watch-live",
+              "note": "Live"
+            },
+            {
+              "name": "GB News",
+              "url": "https://www.gbnews.com/watch/live",
+              "note": "Live"
+            },
+            {
+              "name": "Al Jazeera",
+              "url": "https://www.aljazeera.com/live",
+              "note": "Live"
+            },
+            {
+              "name": "France 24",
+              "url": "https://www.france24.com/en/live",
+              "note": "Live"
+            },
+            {
+              "name": "DW",
+              "url": "https://www.dw.com/en/live-tv/channel-english",
+              "note": "Live"
+            },
+            {
+              "name": "Euronews",
+              "url": "https://www.euronews.com/live",
+              "note": "Live"
+            },
+            {
+              "name": "CBS News 24/7",
+              "url": "https://www.cbsnews.com/live/",
+              "note": "Live"
+            },
+            {
+              "name": "ABC News Live",
+              "url": "https://abcnews.go.com/Live",
+              "note": "Live"
+            },
+            {
+              "name": "NBC News NOW",
+              "url": "https://www.nbcnews.com/now",
+              "note": "Live"
+            },
+            {
+              "name": "LiveNOW from FOX",
+              "url": "https://www.livenowfox.com/live",
+              "note": "Live"
+            },
+            {
+              "name": "NASA+",
+              "url": "https://plus.nasa.gov/",
+              "note": "Space, live & on demand"
+            }
+          ]
+        }
+      ],
+      "footnote": "Only official, legal free services are listed."
+    },
+    {
+      "id": "free-films",
+      "title": "Films",
+      "sections": [
+        {
+          "title": "Directories",
+          "items": [
+            {
+              "name": "FMHY Video",
+              "url": "https://fmhy.net/video",
+              "note": "Full FMHY video directory"
+            },
+            {
+              "name": "JustWatch Free",
+              "url": "https://www.justwatch.com/uk?monetization_types=free",
+              "note": "What's free to watch"
+            }
+          ]
+        },
+        {
+          "title": "Free films & TV (with ads)",
+          "items": [
+            {
+              "name": "Tubi",
+              "url": "https://tubitv.com/",
+              "note": "Films & TV · US only"
+            },
+            {
+              "name": "Plex",
+              "url": "https://watch.plex.tv/",
+              "note": "Free films & TV"
+            },
+            {
+              "name": "Pluto TV films",
+              "url": "https://pluto.tv/on-demand",
+              "note": "Films & TV on demand"
+            },
+            {
+              "name": "Popcornflix",
+              "url": "https://popcornflix.com/",
+              "note": "Films & TV"
+            },
+            {
+              "name": "Fawesome",
+              "url": "https://fawesome.tv/",
+              "note": "Films & TV"
+            },
+            {
+              "name": "Filmzie",
+              "url": "https://filmzie.com/",
+              "note": "Films & TV"
+            },
+            {
+              "name": "Playary",
+              "url": "https://www.playary.com/",
+              "note": "Films & TV"
+            },
+            {
+              "name": "YOW.tv",
+              "url": "https://yow.tv/",
+              "note": "Indie films & TV"
+            },
+            {
+              "name": "FlixHouse",
+              "url": "https://flixhouse.com/",
+              "note": "Indie films"
+            },
+            {
+              "name": "ARTE",
+              "url": "https://www.arte.tv/en",
+              "note": "European films & docs"
+            },
+            {
+              "name": "BYUtv",
+              "url": "https://www.byutv.org/",
+              "note": "Family TV"
+            },
+            {
+              "name": "Roku Channel",
+              "url": "https://therokuchannel.roku.com/",
+              "note": "Films & TV · US only"
+            },
+            {
+              "name": "Prime Video free",
+              "url": "https://www.amazon.com/gp/video/storefront/?ie=UTF8&contentId=freetv",
+              "note": "Films & TV · US only"
+            },
+            {
+              "name": "Sling Freestream",
+              "url": "https://watch.sling.com/",
+              "note": "Films, TV & news · US only"
+            },
+            {
+              "name": "Fandango at Home",
+              "url": "https://athome.fandango.com/content/browse/free",
+              "note": "Free films · US only"
+            },
+            {
+              "name": "Xumo Play",
+              "url": "https://play.xumo.com/networks",
+              "note": "Live channels · US only"
+            },
+            {
+              "name": "Shout! TV",
+              "url": "https://shout-tv.com/",
+              "note": "Films & TV · US/CA only"
+            },
+            {
+              "name": "7plus",
+              "url": "https://7plus.com.au/",
+              "note": "Films & TV · Australia"
+            },
+            {
+              "name": "Kanopy",
+              "url": "https://kanopy.com/",
+              "note": "Needs a library card"
+            },
+            {
+              "name": "hoopla",
+              "url": "https://www.hoopladigital.com/",
+              "note": "Needs a library card"
+            }
+          ]
+        },
+        {
+          "title": "Channel apps (full episodes)",
+          "items": [
+            {
+              "name": "HISTORY",
+              "url": "https://play.history.com/",
+              "note": "History & A+E episodes"
+            },
+            {
+              "name": "Adult Swim",
+              "url": "https://www.adultswim.com/videos/",
+              "note": "Full episodes"
+            },
+            {
+              "name": "DisneyNOW",
+              "url": "https://disneynow.com/",
+              "note": "Disney episodes · US only"
+            },
+            {
+              "name": "Red Bull TV",
+              "url": "https://www.redbull.tv/",
+              "note": "Sport, films & shows"
+            }
+          ]
+        },
+        {
+          "title": "Video platforms",
+          "items": [
+            {
+              "name": "Dailymotion",
+              "url": "https://www.dailymotion.com/",
+              "note": "Videos & clips"
+            },
+            {
+              "name": "PeerTube",
+              "url": "https://joinpeertube.org/",
+              "note": "Open video network"
+            },
+            {
+              "name": "Odysee",
+              "url": "https://odysee.com/",
+              "note": "Videos & creators"
+            },
+            {
+              "name": "Rumble",
+              "url": "https://rumble.com/",
+              "note": "Videos & live"
+            },
+            {
+              "name": "BiliBili",
+              "url": "https://www.bilibili.com/",
+              "note": "Chinese video & anime"
+            }
+          ]
+        },
+        {
+          "title": "Classics & public domain",
+          "items": [
+            {
+              "name": "Internet Archive",
+              "url": "https://archive.org/details/moviesandfilms",
+              "note": "Classic & silent films"
+            },
+            {
+              "name": "Public Domain Movies",
+              "url": "https://publicdomainmovie.net/",
+              "note": "Public domain films"
+            },
+            {
+              "name": "Danish Silent Film",
+              "url": "https://www.stumfilm.dk/en/stumfilm",
+              "note": "Silent film archive"
+            },
+            {
+              "name": "NFPF Screening Room",
+              "url": "https://www.filmpreservation.org/preserved-films/screening-room",
+              "note": "Preserved US films"
+            }
+          ]
+        },
+        {
+          "title": "Film archives",
+          "items": [
+            {
+              "name": "BFI Player (free)",
+              "url": "https://player.bfi.org.uk/free",
+              "note": "British Film Institute · UK"
+            },
+            {
+              "name": "British Pathé",
+              "url": "https://www.britishpathe.com/",
+              "note": "British newsreels"
+            },
+            {
+              "name": "Imperial War Museums",
+              "url": "https://www.iwm.org.uk/",
+              "note": "War footage"
+            },
+            {
+              "name": "Yorkshire Film Archive",
+              "url": "https://www.yfanefa.com/",
+              "note": "Regional archive"
+            },
+            {
+              "name": "Scottish Moving Image",
+              "url": "https://movingimage.nls.uk/",
+              "note": "National Library of Scotland"
+            },
+            {
+              "name": "NI Digital Film Archive",
+              "url": "https://digitalfilmarchive.net/",
+              "note": "Northern Ireland"
+            },
+            {
+              "name": "IFI Archive Player",
+              "url": "https://ifiarchiveplayer.ie/",
+              "note": "Irish Film Institute"
+            },
+            {
+              "name": "Huntley Archives",
+              "url": "https://www.huntleyarchives.com/",
+              "note": "Rare short films"
+            },
+            {
+              "name": "Library of Congress",
+              "url": "https://www.loc.gov/film-and-videos/",
+              "note": "Films & shorts"
+            },
+            {
+              "name": "US National Archives",
+              "url": "https://www.youtube.com/@USNationalArchives",
+              "note": "Films on YouTube"
+            },
+            {
+              "name": "NFB (Canada)",
+              "url": "https://www.nfb.ca/",
+              "note": "National Film Board"
+            },
+            {
+              "name": "NZ On Screen",
+              "url": "https://www.nzonscreen.com/",
+              "note": "New Zealand TV & film"
+            },
+            {
+              "name": "European Film Gateway",
+              "url": "https://www.europeanfilmgateway.eu/",
+              "note": "European archives"
+            }
+          ]
+        }
+      ],
+      "footnote": "Tiles below Directories are free, legal services picked from fmhy.net/video. The FMHY tile opens the full directory, which also lists unofficial sites; pop-up and redirect blocking stays on everywhere."
+    },
+    {
+      "id": "games",
+      "title": "Games",
+      "sections": [
+        {
+          "title": "Cloud gaming",
+          "items": [
+            {
+              "name": "Xbox Cloud Gaming",
+              "url": "https://www.xbox.com/play",
+              "note": "Game Pass Ultimate · Fortnite free"
+            },
+            {
+              "name": "GeForce NOW",
+              "url": "https://play.geforcenow.com/",
+              "note": "Free tier · your PC games"
+            },
+            {
+              "name": "Amazon Luna",
+              "url": "https://luna.amazon.co.uk/",
+              "note": "Prime games · Luna+"
+            },
+            {
+              "name": "Boosteroid",
+              "url": "https://boosteroid.com/",
+              "note": "Subscription"
+            }
+          ]
+        }
+      ],
+      "footnote": "Game mode: on these sites the controller goes straight to the game. Hold Menu for 2 seconds to come back. Use the 'Gamepad with Mouse Trackpad' (or Gamepad) layout. Each service needs its own account."
+    }
+  ]
+}

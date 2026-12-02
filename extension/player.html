@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decky TV Hub · World TV</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="launcher.css">
+  <link rel="stylesheet" href="player.css">
+</head>
+<body class="player">
+  <video id="video" autoplay playsinline></video>
+
+  <div id="osd" class="osd">
+    <div class="osd-top">
+      <img id="ch-logo" alt="">
+      <div>
+        <div id="ch-name" class="ch-name">—</div>
+        <div id="ch-meta" class="ch-meta"></div>
+      </div>
+      <span class="live-dot">LIVE</span>
+    </div>
+    <div class="osd-bottom">
+      <span><b>LB / RB</b> channel</span>
+      <span><b>A</b> play / pause</span>
+      <span><b>LT / RT</b> volume</span>
+      <span><b>Y</b> info</span>
+      <span><b>Hold View</b> record</span>
+      <span><b>B</b> channel list</span>
+      <span><b>Menu</b> launcher</span>
+    </div>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+
+  <script src="nav.js"></script>
+  <script src="vendor/hls.min.js"></script>
+  <script src="worldtv-data.js"></script>
+  <script src="recorder.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>

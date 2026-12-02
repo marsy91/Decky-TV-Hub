@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocked</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="launcher.css">
+  <style>
+    body { display: grid; place-items: center; text-align: center; }
+    .card { align-items: center; }
+    .card p { margin: 0; color: var(--muted); font: 500 14px/1.6 var(--mono); letter-spacing: .06em; }
+    .card h2 { color: var(--magenta); text-shadow: 0 0 12px rgba(255, 43, 214, .6); }
+    #where { color: var(--text); word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="card">
+    <h2>⛔ Ad redirect blocked</h2>
+    <p>The site tried to send you to <span id="where">an ad network</span>.</p>
+    <p id="status">Taking you back…</p>
+    <div class="row"><button id="home" class="pill primary">Back to launcher</button></div>
+  </div>
+  <script src="blocked.js"></script>
+</body>
+</html>

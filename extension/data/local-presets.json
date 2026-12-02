@@ -1,0 +1,189 @@
+{
+  "UK": {
+    "title": "Official UK channels",
+    "note": "UK only. iPlayer needs a TV licence; ITVX and Channel 4 need a free account.",
+    "items": [
+      {
+        "name": "BBC One",
+        "url": "https://www.bbc.co.uk/iplayer/live/bbcone",
+        "note": "Live"
+      },
+      {
+        "name": "BBC Two",
+        "url": "https://www.bbc.co.uk/iplayer/live/bbctwo",
+        "note": "Live"
+      },
+      {
+        "name": "BBC Three",
+        "url": "https://www.bbc.co.uk/iplayer/live/bbcthree",
+        "note": "Live"
+      },
+      {
+        "name": "BBC Four",
+        "url": "https://www.bbc.co.uk/iplayer/live/bbcfour",
+        "note": "Live"
+      },
+      {
+        "name": "BBC News",
+        "url": "https://www.bbc.co.uk/iplayer/live/bbcnews",
+        "note": "Live"
+      },
+      {
+        "name": "BBC Parliament",
+        "url": "https://www.bbc.co.uk/iplayer/live/bbcparliament",
+        "note": "Live"
+      },
+      {
+        "name": "CBBC",
+        "url": "https://www.bbc.co.uk/iplayer/live/cbbc",
+        "note": "Live"
+      },
+      {
+        "name": "CBeebies",
+        "url": "https://www.bbc.co.uk/iplayer/live/cbeebies",
+        "note": "Live"
+      },
+      {
+        "name": "BBC Scotland",
+        "url": "https://www.bbc.co.uk/iplayer/live/bbcscotland",
+        "note": "Live"
+      },
+      {
+        "name": "BBC ALBA",
+        "url": "https://www.bbc.co.uk/iplayer/live/bbcalba",
+        "note": "Live"
+      },
+      {
+        "name": "S4C",
+        "url": "https://www.bbc.co.uk/iplayer/live/s4c",
+        "note": "Live"
+      },
+      {
+        "name": "ITV1",
+        "url": "https://www.itv.com/watch?channel=itv",
+        "note": "ITVX live · free account"
+      },
+      {
+        "name": "ITVX",
+        "url": "https://www.itv.com/",
+        "note": "All ITV channels & shows"
+      },
+      {
+        "name": "Channel 4",
+        "url": "https://www.channel4.com/now/c4",
+        "note": "Live · free account"
+      },
+      {
+        "name": "STV",
+        "url": "https://player.stv.tv/live",
+        "note": "Live · free account"
+      },
+      {
+        "name": "Channel 5",
+        "url": "https://www.channel5.com/",
+        "note": "5 live & on demand"
+      },
+      {
+        "name": "U (UKTV)",
+        "url": "https://u.co.uk/",
+        "note": "Dave, Gold, W & more"
+      }
+    ]
+  },
+  "FR": {
+    "title": "Chaînes officielles (France)",
+    "note": "france.tv, TF1+ and M6+ only play in France (free account for TF1+ and M6+).",
+    "items": [
+      {
+        "name": "France 2",
+        "url": "https://www.france.tv/france-2/direct.html",
+        "note": "Direct · france.tv"
+      },
+      {
+        "name": "France 3",
+        "url": "https://www.france.tv/france-3/direct.html",
+        "note": "Direct · france.tv"
+      },
+      {
+        "name": "France 4",
+        "url": "https://www.france.tv/france-4/direct.html",
+        "note": "Direct · france.tv"
+      },
+      {
+        "name": "France 5",
+        "url": "https://www.france.tv/france-5/direct.html",
+        "note": "Direct · france.tv"
+      },
+      {
+        "name": "franceinfo",
+        "url": "https://www.france.tv/franceinfo/direct.html",
+        "note": "Direct · info"
+      },
+      {
+        "name": "LCP · Public Sénat",
+        "url": "https://www.france.tv/lcp-public-senat/direct.html",
+        "note": "Direct · parlement"
+      },
+      {
+        "name": "TF1",
+        "url": "https://www.tf1.fr/tf1/direct",
+        "note": "Direct · TF1+ (compte gratuit)"
+      },
+      {
+        "name": "TMC",
+        "url": "https://www.tf1.fr/tmc/direct",
+        "note": "Direct · TF1+"
+      },
+      {
+        "name": "TFX",
+        "url": "https://www.tf1.fr/tfx/direct",
+        "note": "Direct · TF1+"
+      },
+      {
+        "name": "LCI",
+        "url": "https://www.tf1.fr/lci/direct",
+        "note": "Direct · info"
+      },
+      {
+        "name": "M6",
+        "url": "https://www.m6.fr/m6/direct",
+        "note": "Direct · M6+ (compte gratuit)"
+      },
+      {
+        "name": "W9",
+        "url": "https://www.m6.fr/w9/direct",
+        "note": "Direct · M6+"
+      },
+      {
+        "name": "Arte",
+        "url": "https://www.arte.tv/fr/direct/",
+        "note": "Direct · culture"
+      },
+      {
+        "name": "BFMTV",
+        "url": "https://www.bfmtv.com/en-direct/",
+        "note": "Direct · info"
+      },
+      {
+        "name": "France 24",
+        "url": "https://www.france24.com/fr/direct",
+        "note": "Direct · info"
+      },
+      {
+        "name": "CNews",
+        "url": "https://www.cnews.fr/le-direct",
+        "note": "Direct · info"
+      },
+      {
+        "name": "Public Sénat",
+        "url": "https://www.publicsenat.fr/direct",
+        "note": "Direct"
+      },
+      {
+        "name": "TV5MONDE",
+        "url": "https://www.tv5monde.com/",
+        "note": "Francophone · monde"
+      }
+    ]
+  }
+}

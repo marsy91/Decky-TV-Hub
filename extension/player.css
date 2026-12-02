@@ -1,0 +1,33 @@
+body.player { background: #000; overflow: hidden; }
+body.player .bg-grid, body.player .bg-scan { display: none; }
+#video { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: contain; background: #000; }
+
+.osd { position: fixed; inset: 0; pointer-events: none; transition: opacity .4s; }
+.osd.hide { opacity: 0; }
+.osd-top {
+  position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 16px;
+  padding: 20px 28px 40px; background: linear-gradient(180deg, rgba(0, 0, 0, .85), transparent);
+}
+#ch-logo { width: 64px; height: 64px; object-fit: contain; background: rgba(255, 255, 255, .08); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+#ch-logo[src=""] { visibility: hidden; }
+.ch-name { font: 900 24px/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--text); text-shadow: 0 0 12px rgba(0, 229, 255, .6); }
+.ch-meta { font: 500 13px/1.6 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.live-dot { margin-left: auto; display: flex; align-items: center; gap: 8px; font: 700 12px/1 var(--display); letter-spacing: .18em; color: #ffd6f6; }
+.live-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--magenta); box-shadow: 0 0 8px var(--magenta); animation: pulse 1.4s ease-in-out infinite; }
+.osd-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; gap: 22px; justify-content: center;
+  padding: 40px 28px 18px; background: linear-gradient(0deg, rgba(0, 0, 0, .85), transparent);
+  font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.osd-bottom b { color: var(--cyan); border: 1px solid rgba(0, 229, 255, .45); padding: 2px 6px; margin-right: 4px; }
+
+.status {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 80vw; text-align: center;
+  padding: 18px 28px; background: rgba(3, 10, 20, .9); border: 1px solid var(--cyan); color: var(--text);
+  font: 700 15px/1.6 var(--display); letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 0 0 30px rgba(0, 229, 255, .25);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.status.bad { border-color: var(--magenta); box-shadow: 0 0 30px rgba(255, 43, 214, .25); }
+.status[hidden] { display: none; }
+@keyframes pulse { 50% { opacity: .25; } }

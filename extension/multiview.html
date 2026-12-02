@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decky TV Hub · Multiview</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="launcher.css">
+  <link rel="stylesheet" href="multiview.css">
+</head>
+<body class="mv">
+  <div id="grid" class="mv-grid"></div>
+  <p id="empty" class="mv-empty" hidden>Nothing here yet. Press <b>X</b> on up to 4 channels or sites in any tab
+    (or <b>Menu ▸ Add to Multiview</b> while watching a site), then open Multiview. <b>B</b> to go back.</p>
+  <div id="mv-menu" class="mv-menu" hidden><h3></h3><div class="items"></div><p>D-pad · A select · B close</p></div>
+  <div class="mv-hints">
+    <span><b>D-pad</b> pick (sound follows)</span>
+    <span><b>A</b> full screen / grid</span>
+    <span><b>X</b> remove</span>
+    <span><b>Y</b> options</span>
+    <span><b>LT / RT</b> volume</span>
+    <span><b>Hold View</b> record</span>
+    <span><b>B</b> back</span>
+  </div>
+  <script src="nav.js"></script>
+  <script src="vendor/hls.min.js"></script>
+  <script src="worldtv-data.js"></script>
+  <script src="recorder.js"></script>
+  <script src="multiview.js"></script>
+</body>
+</html>
