@@ -14,7 +14,8 @@
   //  * adult channels
   //  * streams on bare IP addresses, and streams that only play with a faked
   //    referrer or browser identity - the usual signs of an unofficial re-stream.
-  function parseM3U(text) {
+  // { keepAll: true } keeps everything (your own playlists: your provider, your choice).
+  function parseM3U(text, opts = {}) {
     const out = [];
     let cur = null;
     for (const raw of text.split(/\r?\n/)) {
@@ -38,7 +39,7 @@
         try { host = new URL(line).hostname; } catch (_) {}
         const ipHost = /^[\d.]+$/.test(host) || host.includes(':');
         const adult = /xxx|adult/i.test(cur.group);
-        if (host && !ipHost && !cur.needsHeaders && !adult) {
+        if (host && (opts.keepAll || (!ipHost && !cur.needsHeaders && !adult))) {
           delete cur.needsHeaders;
           if (cur.group === 'Undefined') cur.group = 'Other';
           out.push(cur);
@@ -64,8 +65,10 @@
   }
 
   // Link that opens one channel in the player (also used for My sites / history).
+  // Channels from your own playlists keep a reference (pl + key), not the stream
+  // address, because that address contains your login.
   function channelLink(ch, country) {
-    const p = new URLSearchParams({ u: ch.url, n: ch.name });
+    const p = ch.pl && ch.key ? new URLSearchParams({ pl: ch.pl, k: ch.key, n: ch.name }) : new URLSearchParams({ u: ch.url, n: ch.name });
     if (ch.logo) p.set('l', ch.logo);
     if (country) p.set('c', country);
     return chrome.runtime.getURL('player.html') + '?' + p.toString();

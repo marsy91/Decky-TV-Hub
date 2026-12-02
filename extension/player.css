@@ -31,3 +31,8 @@ body.player .bg-grid, body.player .bg-scan { display: none; }
 .status.bad { border-color: var(--magenta); box-shadow: 0 0 30px rgba(255, 43, 214, .25); }
 .status[hidden] { display: none; }
 @keyframes pulse { 50% { opacity: .25; } }
+
+/* Movies from your playlists: time instead of the LIVE dot, seek hint */
+body:not(.vod) .vod-only { display: none; }
+body.vod .live-dot::before { display: none; }
+body.vod .live-dot { letter-spacing: .06em; font-variant-numeric: tabular-nums; }

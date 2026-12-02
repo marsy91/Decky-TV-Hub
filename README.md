@@ -14,6 +14,7 @@ A free, controller-first TV and video launcher for **Steam Deck Gaming Mode**. L
 - **Follows where you are.** By default the **Local TV** tab, World TV favourites, Home headlines and the weather follow the country and city the Deck is in (from its internet connection, checked every 3 hours, so it follows you when you travel). Prefer fixed ones? Pick up to 5 countries in **Settings ▸ Your countries** and a weather city in **Settings ▸ Weather**.
 - **Local TV:** official channels for your country where available (UK: BBC, ITV, Channel 4…; France: france.tv, TF1+, M6+, Arte…), plus your country's free live channels.
 - **World TV:** free live channels from 250 countries in a built-in full-screen player. **LB/RB** changes channel like a TV, and dead channels are detected and moved aside.
+- **Your own playlists:** add the IPTV subscription you already have, as an **Xtream Codes login** (server, username, password) or an **M3U link**, in the **📺 Playlists** tab. Live TV and movies are grouped by category and play in the same controller player (D-pad left/right skips in movies). Logins stay on the Deck.
 - **Multiview:** watch up to 4 things at once from any tab (live channels, iPlayer, YouTube, news sites). Sound follows the box you highlight. Websites show "video only", with menus and ads hidden.
 - **Always-on blocking:** pop-ups, redirects, "allow notifications" prompts and ad networks (EasyList). If a site misbehaves, click **R3** to switch the shield off for that site only.
 - **Record:** hold **View** to save what's playing to Downloads (not DRM-protected streams).
@@ -79,13 +80,14 @@ No accounts, no analytics, nothing leaves the Deck except requests to the sites 
 - the news feeds for your countries
 - iptv-org's channel lists
 - ntfy.sh, only if you switch on Send to Deck
+- your IPTV provider, only for playlists you add. Your logins are stored on the Deck only: they're never in backups or Continue watching, and they're only sent to that provider
 
 ## For developers
 
 - `extension/` is a Chromium (Manifest V3) extension. `launcher.html` is the start page, and `nav.js` adds controller navigation everywhere.
 - Blocking lives in `popup-guard.js`, `shield.js`, `cleaner.js` and `rules/` (built by `tools/build_rules.py` from EasyList).
 - `tools/check_links.py` checks every built-in link.
-- Tests: `node tests/smoke.js` and `node tests/features.js` (Playwright and ffmpeg) drive the real extension with a simulated controller.
+- Tests: `node tests/smoke.js`, `node tests/features.js` and `node tests/playlists.js` (Playwright and ffmpeg) drive the real extension with a simulated controller.
 
 Contributions and bug reports are welcome, especially "this site doesn't play nicely with the controller".
 
