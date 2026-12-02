@@ -11,7 +11,7 @@ A free, controller-first TV and video launcher for **Steam Deck Gaming Mode**. L
 ## What it does
 
 - **Everything on the controller.** A highlight jumps between links and buttons on *any* website, with haptic ticks as it moves. **A** opens, **B** goes back, **X** adds to Multiview, **Y** gives options, and **Menu** opens a quick menu while you watch.
-- **Your countries.** On first start it guesses your country from the Deck's time zone; change it any time (up to 5) in **Settings ▸ Your countries**. The **Local TV** tab, World TV favourites, Home headlines and the weather follow your choice.
+- **Follows where you are.** By default the **Local TV** tab, World TV favourites, Home headlines and the weather follow the country and city the Deck is in (from its internet connection, checked every 3 hours, so it follows you when you travel). Prefer fixed ones? Pick up to 5 countries in **Settings ▸ Your countries** and a weather city in **Settings ▸ Weather**.
 - **Local TV:** official channels for your country where available (UK: BBC, ITV, Channel 4…; France: france.tv, TF1+, M6+, Arte…), plus your country's free live channels.
 - **World TV:** free live channels from 250 countries in a built-in full-screen player. **LB/RB** changes channel like a TV, and dead channels are detected and moved aside.
 - **Multiview:** watch up to 4 things at once from any tab (live channels, iPlayer, YouTube, news sites). Sound follows the box you highlight. Websites show "video only", with menus and ads hidden.
@@ -20,7 +20,7 @@ A free, controller-first TV and video launcher for **Steam Deck Gaming Mode**. L
 - **Send to Deck:** scan a QR code once, then share any link from your phone and it opens on the Deck. Off by default; uses the ntfy.sh relay.
 - **Cloud gaming:** Xbox Cloud Gaming, GeForce NOW, Luna and Boosteroid open in game mode, with the controller going straight to the game. **Hold Menu for 2 s** to come back.
 - **Films:** a Directories row (the FMHY video directory and JustWatch), then free legal services: free films with ads, channel apps, video platforms, classics and film archives.
-- **Also:** Home dashboard (weather, headlines, Continue watching), search across everything, sleep timer, parental PIN locks, page zoom and subtitle size, backup and restore, Neon or Clean look, Steam library artwork.
+- **Also:** Home dashboard (weather for wherever the Deck is, headlines, Continue watching), search across everything, sleep timer, parental PIN locks, page zoom and subtitle size, backup and restore, Neon or Clean look, Steam library artwork.
 
 ![Multiview](docs/multiview.png)
 
@@ -75,7 +75,7 @@ In the **World TV player**: LB/RB or D-pad up/down change channel. In **Multivie
 ## Privacy
 
 No accounts, no analytics, nothing leaves the Deck except requests to the sites you open, plus:
-- Open-Meteo for the weather
+- Open-Meteo for the weather, and ipwho.is (geojs.io as a fallback) to find your approximate city and country from your internet connection, for the weather and Local TV; choose fixed countries and a fixed city in Settings to stop it
 - the news feeds for your countries
 - iptv-org's channel lists
 - ntfy.sh, only if you switch on Send to Deck

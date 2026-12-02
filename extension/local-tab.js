@@ -7,6 +7,7 @@ window.DVTabs = window.DVTabs || [];
   let mine = [];        // your countries
   let presets = {};
   let lists = {};       // code -> World TV channels (or 'loading' / 'error')
+  let auto = false;     // following where the Deck is
   const byCode = (c) => countries.find((x) => x.code === c) || { code: c, name: c, flag: '' };
 
   function load(api, code) {
@@ -20,11 +21,11 @@ window.DVTabs = window.DVTabs || [];
     const head = document.createElement('div');
     head.className = 'country-head';
     head.innerHTML = `<span class="flag-big">${mine.map((c) => byCode(c).flag).join(' ')}</span>
-      <div><h3>Local TV</h3><p>${mine.map((c) => byCode(c).name).join(' · ')}</p></div>`;
+      <div><h3>Local TV</h3><p>${auto ? '📍 Automatic: where you are · ' : ''}${mine.map((c) => byCode(c).name).join(' · ')}</p></div>`;
     const change = document.createElement('button');
     change.className = 'pill';
     change.textContent = '⚙ Choose countries';
-    change.addEventListener('click', () => window.DVCountries.openPicker(api, async (l) => { mine = l; lists = {}; api.render(); }));
+    change.addEventListener('click', () => window.DVCountries.openPicker(api, async (l) => { mine = l; auto = await window.DVCountries.isAuto(); lists = {}; api.render(); }));
     head.appendChild(change);
     api.panel.appendChild(head);
 
@@ -83,6 +84,7 @@ window.DVTabs = window.DVTabs || [];
       if (!countries.length) countries = await fetch('data/countries.json').then((r) => r.json()).catch(() => []);
       presets = await fetch('data/local-presets.json').then((r) => r.json()).catch(() => ({}));
       mine = await window.DVCountries.get();
+      auto = await window.DVCountries.isAuto();
     },
     render,
     hints: () => ['<b>A</b> watch', '<b>X</b> multiview', '<b>Y</b> options', '<b>LT / RT</b> page', '<b>LB / RB</b> tabs'],

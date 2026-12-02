@@ -1,5 +1,5 @@
-// "Your countries": chosen in Settings (or guessed from the Deck's time zone and
-// language). World TV favourites, the Local TV tab, Home headlines and the weather
+// "Your countries": chosen in Settings, or Automatic: the country the Deck is in
+// (from its internet connection), falling back to its time zone and language. World TV favourites, the Local TV tab, Home headlines and the weather
 // city follow them. Codes are iptv-org's (the UK is "UK").
 (() => {
   const TZ = {
@@ -25,17 +25,52 @@
     return ['UK'];
   }
 
+  // Where the Deck is: approximate city and country of its internet connection (the Deck
+  // has no GPS, and this Chromium has no Google location service). Checked when the app
+  // starts and every 3 hours, so it follows you when you travel. Shared by weather and
+  // Local TV.
+  async function where() {
+    const store = chrome.storage.session;
+    const hit = store && (await store.get('dv:where'))['dv:where'];
+    if (hit && Date.now() - hit.t < 3 * 3600e3) return hit.v;
+    const services = [
+      ['https://ipwho.is/', (d) => d.success !== false && d.country_code && { city: d.city, lat: +d.latitude, lon: +d.longitude, country: d.country_code }],
+      ['https://get.geojs.io/v1/ip/geo.json', (d) => d.country_code && { city: d.city, lat: +d.latitude, lon: +d.longitude, country: d.country_code }],
+    ];
+    for (const [url, read] of services) {
+      try {
+        const w = read(await fetch(url, { cache: 'no-store' }).then((r) => r.json()));
+        if (w) {
+          w.country = toIptv(String(w.country).toUpperCase());
+          if (store) await store.set({ 'dv:where': { t: Date.now(), v: w } }).catch(() => {});
+          return w;
+        }
+      } catch (_) { /* try the next one */ }
+    }
+    return null;
+  }
+
   let config = null;
   async function loadConfig() {
     if (!config) config = await fetch(chrome.runtime.getURL('config.json')).then((r) => r.json()).catch(() => ({}));
     return config;
   }
 
+  // Automatic until you choose countries yourself (an empty choice = Automatic).
+  async function isAuto() {
+    const { myCountries } = await chrome.storage.local.get({ myCountries: null });
+    if (Array.isArray(myCountries) && myCountries.length) return false;
+    const cfg = await loadConfig();
+    return !(Array.isArray(cfg.defaultCountries) && cfg.defaultCountries.length && myCountries === null);
+  }
   async function get() {
     const { myCountries } = await chrome.storage.local.get({ myCountries: null });
     if (Array.isArray(myCountries) && myCountries.length) return myCountries;
     const cfg = await loadConfig();
-    return Array.isArray(cfg.defaultCountries) && cfg.defaultCountries.length ? cfg.defaultCountries : guess();
+    // A build's own defaults apply until you change anything.
+    if (myCountries === null && Array.isArray(cfg.defaultCountries) && cfg.defaultCountries.length) return cfg.defaultCountries;
+    const w = await where();
+    return w && /^[A-Z]{2}$/.test(w.country) ? [w.country] : guess();
   }
   async function set(list) {
     const clean = [...new Set((list || []).filter((c) => /^[A-Z]{2}$/.test(c)))].slice(0, MAX);
@@ -54,7 +89,7 @@
       <h2>Your countries</h2>
       <p class="opt-sub">Pick up to ${MAX}. World TV favourites, Local TV, headlines and the weather follow them.</p>
       <div class="row"><button type="button" class="pill primary" data-act="done">Done</button>
-        <button type="button" class="pill" data-act="guess">Use my time zone</button>
+        <button type="button" class="pill" data-act="auto">📍 Automatic (where I am)</button>
         <button type="button" class="pill" data-act="cancel">Cancel</button></div>
       <div class="grid compact picker-grid"></div></div>`;
     const grid = box.querySelector('.picker-grid');
@@ -78,22 +113,24 @@
         grid.appendChild(b);
       }
     };
-    const close = async (save) => {
+    const close = async (save, automatic) => {
       box.remove();
       if (save) {
-        const list = await set(chosen.length ? chosen : guess());
-        api.toast('Your countries: ' + list.map((c) => (all.find((x) => x.code === c) || { flag: c }).flag).join(' '));
+        await set(automatic ? [] : chosen);
+        const list = await get();
+        const flags = list.map((c) => (all.find((x) => x.code === c) || { flag: c }).flag).join(' ');
+        api.toast(automatic || !chosen.length ? `Automatic: where you are ${flags}` : `Your countries: ${flags}`);
         if (onDone) onDone(list);
       }
     };
     box.onclose = () => close(false);
     box.querySelector('[data-act="done"]').addEventListener('click', () => close(true));
     box.querySelector('[data-act="cancel"]').addEventListener('click', () => close(false));
-    box.querySelector('[data-act="guess"]').addEventListener('click', () => { chosen = guess(); draw(); });
+    box.querySelector('[data-act="auto"]').addEventListener('click', () => close(true, true));
     draw();
     document.body.appendChild(box);
     api.focusEl(box.querySelector('[data-act="done"]'));
   }
 
-  window.DVCountries = { get, set, guess, openPicker, loadConfig, MAX };
+  window.DVCountries = { get, set, guess, where, isAuto, openPicker, loadConfig, MAX };
 })();

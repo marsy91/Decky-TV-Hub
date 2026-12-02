@@ -294,6 +294,7 @@ function serve(pages) {
   await page.goto(LAUNCHER);
   assert.strictEqual(await page.getAttribute('.tab[aria-selected="true"]', 'data-tab'), 'home');
   await page.waitForSelector('#wx .wx-temp', { timeout: 20000 });
+  assert.ok((await page.textContent('#wx')).includes('📍'), 'weather follows where the Deck is (automatic city)');
   await page.waitForSelector('.news-col .headline', { timeout: 20000 });
   const colCounts = () => page.$$eval('.news-col', (c) => c.map((x) => x.querySelectorAll('.headline').length));
   // All three if they arrive within 15 s (the Senegalese feed is the biggest), else at least two.

@@ -374,3 +374,4 @@ body.compact .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)
   .right { gap: 10px; }
   .right .pill { padding: 10px 14px; }
 }
+.wx-pin { font-family: system-ui, "Noto Color Emoji", sans-serif; }

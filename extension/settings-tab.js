@@ -94,6 +94,9 @@ window.DVTabs = window.DVTabs || [];
     input.click();
   }
 
+  let countriesAuto = false;
+  const refreshAuto = async () => { countriesAuto = !!(window.DVCountries && await window.DVCountries.isAuto()); };
+
   function render(api) {
     const mins = sleepAt ? Math.ceil((sleepAt - Date.now()) / 60000) : 0;
 
@@ -149,14 +152,18 @@ window.DVTabs = window.DVTabs || [];
       })));
 
     heading(api, 'Home & phone');
-    row(api, 'Your countries', `${myCountryNames || '—'}. World TV favourites, Local TV, headlines and the weather follow these.`, [{
+    row(api, 'Your countries', `${countriesAuto ? '📍 Automatic (where you are): ' : ''}${myCountryNames || '—'}. World TV favourites, Local TV and headlines follow these.`, [{
       label: '⚙ Choose countries', id: 'choose-countries',
       click: () => window.DVCountries.openPicker(api, async () => { await getPrefs(); rerender(api); }),
     }]);
     const cities = myCities;
     const cur = prefs.city && prefs.city.name;
-    const cityRow = row(api, 'Weather city', cur ? `Showing ${cur} on Home.` : 'Home picks a city from your time zone until you choose one.',
-      [...cities.map((c) => ({
+    const auto = !cur && prefs.weatherAuto !== false;
+    const cityRow = row(api, 'Weather city', auto ? 'Automatic: follows where the Deck is (approximate city from your internet connection, via ipwho.is).'
+      : (cur ? `Showing ${cur} on Home.` : 'Showing the capital of your first country.'),
+      [{ label: '📍 Automatic', on: auto, id: 'city-auto',
+        click: async () => { await setPrefs({ city: null, weatherAuto: true }); api.toast('Weather: automatic (where you are)'); rerender(api); } },
+      ...cities.map((c) => ({
         label: c.name, on: cur === c.name,
         click: async () => { await setPrefs({ city: c }); api.toast(`Weather: ${c.name}`); rerender(api); },
       })), { label: 'Other city…', id: 'city-other', click: () => {
@@ -248,8 +255,12 @@ window.DVTabs = window.DVTabs || [];
     id: 'settings',
     title: '⚙ Settings',
     label: 'Settings',
-    async init() { await getPrefs(); },
-    render(api) { apiRef = api; render(api); getPrefs(); },
+    async init() { await getPrefs(); await refreshAuto(); },
+    render(api) {
+      apiRef = api; render(api); getPrefs();
+      const was = countriesAuto;
+      refreshAuto().then(() => { if (countriesAuto !== was && api.currentTabId === 'settings') api.render(); });
+    },
     hints: () => ['<b>A</b> choose', '<b>LB / RB</b> tabs', '<b>View</b> search'],
   });
 })();

@@ -1,5 +1,5 @@
 // Home tab: clock, weather (Open-Meteo, no account), quick launch, Continue watching
-// and headlines from the UK, France and Senegal.
+// and headlines from your countries.
 window.DVTabs = window.DVTabs || [];
 (() => {
   const hasChrome = typeof chrome !== 'undefined' && chrome.storage;
@@ -45,6 +45,19 @@ window.DVTabs = window.DVTabs || [];
   ];
   const wmo = (code) => (WMO.find(([codes]) => codes.includes(code)) || [[], '🌡️', ''])
     .slice(1);
+
+  // Where the Deck is: the approximate city of its internet connection (the Deck has no
+  // GPS, and this Chromium has no Google location service). Re-checked each time the
+  // app starts and every 3 hours, so it follows you when you travel.
+  async function autoCity() {
+    const w = window.DVCountries ? await window.DVCountries.where() : null;
+    return w && w.city && isFinite(w.lat) && isFinite(w.lon) ? { name: w.city, lat: w.lat, lon: w.lon, auto: true } : null;
+  }
+  async function weatherCity(prefs) {
+    if (prefs && prefs.city) return prefs.city;                         // picked in Settings
+    if (!prefs || prefs.weatherAuto !== false) { const c = await autoCity(); if (c) return c; }
+    return defaultCity();                                               // your country's capital
+  }
 
   async function defaultCity() {
     const mine = window.DVCountries ? await window.DVCountries.get() : ['UK'];
@@ -106,7 +119,7 @@ window.DVTabs = window.DVTabs || [];
     // Switched tab (or re-rendered) while loading: don't draw into the wrong place.
     if (mine !== gen || api.currentTabId !== 'home') return;
     api.panel.textContent = '';
-    const city = (prefs && prefs.city) || await defaultCity();
+    const city = await weatherCity(prefs);
     const feedCols = await myColumns();
     if (mine !== gen || api.currentTabId !== 'home') return;
 
@@ -175,7 +188,7 @@ window.DVTabs = window.DVTabs || [];
       }).join('');
       el.innerHTML = `<div class="wx-now"><span class="wx-icon">${icon}</span>
         <div><div class="wx-temp">${Math.round(w.current.temperature_2m)}°C</div>
-        <div class="wx-words">${words} · ${city.name}</div>
+        <div class="wx-words">${words} · ${city.name}${city.auto ? ' <span class="wx-pin" title="Where you are">📍</span>' : ''}</div>
         <div class="wx-sub">High ${Math.round(w.daily.temperature_2m_max[0])}° · Low ${Math.round(w.daily.temperature_2m_min[0])}° · Wind ${Math.round(w.current.wind_speed_10m)} km/h</div></div></div>
         <div class="wx-days">${days}</div>`;
     }).catch(() => {
@@ -206,6 +219,8 @@ window.DVTabs = window.DVTabs || [];
     first: true,
     render(api) {
       render(api).then(async () => {
+        // The weather can take a moment; don't grab the highlight if you've moved on.
+        if (api.currentTabId !== 'home' || document.querySelector('.overlay:not([hidden])')) return;
         if (await api.restorePlace()) return;
         const t = api.panel.querySelector('.tile');
         if (t && !api.panel.contains(document.activeElement)) api.focusEl(t);
@@ -213,6 +228,7 @@ window.DVTabs = window.DVTabs || [];
     },
     hints: () => ['<b>A</b> open', '<b>X</b> multiview', '<b>Y</b> options', '<b>LB / RB</b> tabs'],
     CITIES,
+    autoCity,
     async myCities() {
       const mine = window.DVCountries ? await window.DVCountries.get() : [];
       return mine.map((c) => CITIES[c]).filter(Boolean);

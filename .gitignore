@@ -1,3 +1,4 @@
 node_modules/
 *.pem
 screenshots/
+extension/_metadata/
