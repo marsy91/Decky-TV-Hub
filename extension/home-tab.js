@@ -81,10 +81,37 @@ window.DVTabs = window.DVTabs || [];
         latitude: city.lat, longitude: city.lon, timezone: 'auto', forecast_days: '4',
         current: 'temperature_2m,weather_code,wind_speed_10m', daily: 'weather_code,temperature_2m_max,temperature_2m_min',
       });
-      const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
-      if (!r.ok) throw new Error('weather ' + r.status);
-      return r.json();
+      try {
+        const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
+        if (!r.ok) throw new Error('weather ' + r.status);
+        return await r.json();
+      } catch (e) {
+        return wttr(city); // second source if Open-Meteo is down or busy
+      }
     });
+  }
+
+  // wttr.in (no account) in Open-Meteo's shape. Its codes are WWO's; map them to WMO.
+  const WWO = { 113: 0, 116: 2, 119: 3, 122: 3, 143: 45, 248: 45, 260: 48, 176: 61, 263: 51, 266: 53, 281: 56, 284: 57,
+    293: 61, 296: 61, 299: 63, 302: 63, 305: 65, 308: 65, 311: 66, 314: 67, 317: 66, 320: 67, 179: 71, 182: 66, 185: 56,
+    227: 75, 230: 75, 323: 71, 326: 71, 329: 73, 332: 73, 335: 75, 338: 75, 350: 77, 353: 80, 356: 81, 359: 82, 362: 85,
+    365: 86, 368: 85, 371: 86, 374: 77, 377: 77, 200: 95, 386: 95, 389: 95, 392: 96, 395: 99 };
+  async function wttr(city) {
+    const r = await fetch(`https://wttr.in/${city.lat},${city.lon}?format=j1`);
+    if (!r.ok) throw new Error('weather ' + r.status);
+    const d = await r.json();
+    const cur = d.current_condition[0];
+    const code = (c) => WWO[Number(c)] ?? 3;
+    const days = d.weather || [];
+    return {
+      current: { temperature_2m: Number(cur.temp_C), weather_code: code(cur.weatherCode), wind_speed_10m: Number(cur.windspeedKmph) },
+      daily: {
+        time: days.map((x) => x.date),
+        weather_code: days.map((x) => code(((x.hourly || [])[4] || (x.hourly || [])[0] || {}).weatherCode)),
+        temperature_2m_max: days.map((x) => Number(x.maxtempC)),
+        temperature_2m_min: days.map((x) => Number(x.mintempC)),
+      },
+    };
   }
 
   async function headlines(col) {
@@ -139,6 +166,10 @@ window.DVTabs = window.DVTabs || [];
     const quick = document.createElement('div');
     quick.className = 'grid row';
     const q = (item, fn) => { const b = api.makeTile(item, 'cat quick'); b.addEventListener('click', fn); quick.appendChild(b); };
+    const tvLast = hasChrome ? (await chrome.storage.local.get({ tvLast: null })).tvLast : null;
+    if (mine !== gen || api.currentTabId !== 'home') return;
+    q(tvLast && window.DVTV ? { name: `TV · ${tvLast.num}`, glyph: '📺', note: 'Back to your last channel' } : { name: 'TV', glyph: '📺', note: 'Numbered channels' },
+      () => (tvLast && window.DVTV ? window.DVTV.resume(api) : api.goToTab('tv')));
     q({ name: `Multiview (${multiview.length})`, glyph: '▦', note: multiview.length ? 'Watch at once' : 'Add any tile with X' },
       () => (multiview.length ? api.openUrl(chrome.runtime.getURL('multiview.html')) : api.goToTab('world')));
     q({ name: 'Send to Deck', glyph: '📲', note: phone && phone.on ? 'On · scan to send' : 'Links from your phone' }, () => api.openPhone());

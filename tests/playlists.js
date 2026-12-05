@@ -37,18 +37,30 @@ const server = http.createServer((req, res) => {
     const out = !a ? { user_info: { auth: 1, status: 'Active', exp_date: String(Date.UTC(2027, 2, 12) / 1000) }, server_info: {} }
       : a === 'get_live_categories' ? [{ category_id: '1', category_name: 'News' }, { category_id: '2', category_name: 'Sport' }]
         : a === 'get_live_streams' ? [
-          { stream_id: 11, name: 'Test News', category_id: '1', stream_icon: '' },
-          { stream_id: 12, name: 'Test News 2', category_id: '1', stream_icon: '' },
-          { stream_id: 21, name: 'Test Sport', category_id: '2', stream_icon: '' }]
+          { num: 101, stream_id: 11, name: 'Test News', category_id: '1', stream_icon: '' },
+          { num: 102, stream_id: 12, name: 'Test News 2', category_id: '1', stream_icon: '' },
+          { num: 201, stream_id: 21, name: 'Test Sport', category_id: '2', stream_icon: '' }]
           : a === 'get_vod_categories' ? [{ category_id: '9', category_name: 'Films' }]
-            : a === 'get_vod_streams' ? [{ stream_id: 7, name: 'Test Movie', category_id: '9', container_extension: 'mp4' }] : [];
+            : a === 'get_vod_streams' ? [{ stream_id: 7, name: 'Test Movie', category_id: '9', container_extension: 'mp4' }]
+              : a === 'get_series_categories' ? [{ category_id: '30', category_name: 'Dramas' }]
+                : a === 'get_series' ? [{ series_id: 40, name: 'Test Show', category_id: '30', cover: '', plot: 'A show for tests.' }]
+                  : a === 'get_series_info' ? { info: { name: 'Test Show', plot: 'A show for tests.' }, episodes: { 1: [
+                    { id: '501', episode_num: 1, title: 'Pilot', container_extension: 'mp4' },
+                    { id: '502', episode_num: 2, title: 'Second', container_extension: 'mp4' }] } }
+                    : a === 'get_short_epg' ? (() => {
+                      const now = Math.floor(Date.now() / 1000);
+                      const b64 = (t) => Buffer.from(t).toString('base64');
+                      return { epg_listings: [
+                        { title: b64('Morning Show'), start_timestamp: String(now - 600), stop_timestamp: String(now + 1800) },
+                        { title: b64('Lunch News'), start_timestamp: String(now + 1800), stop_timestamp: String(now + 3600) }] };
+                    })() : [];
     return send(res, 'application/json', JSON.stringify(out));
   }
   if (u.pathname === '/list.m3u') {
     return send(res, 'audio/x-mpegurl', `#EXTM3U\n#EXTINF:-1 group-title="Local",Link One\nhttp://${req.headers.host}/live/${USER}/${PASS}/11.m3u8\n`
       + `#EXTINF:-1 group-title="Local",Link Two\nhttp://${req.headers.host}/live/${USER}/${PASS}/12.m3u8\n`);
   }
-  const auth = u.pathname.startsWith(`/live/${USER}/${PASS}/`) || u.pathname.startsWith(`/movie/${USER}/${PASS}/`);
+  const auth = ['live', 'movie', 'series'].some((k) => u.pathname.startsWith(`/${k}/${USER}/${PASS}/`));
   if (!auth) { res.statusCode = 404; return res.end('no'); }
   const base = path.basename(u.pathname);
   if (/\.m3u8$/.test(base)) return send(res, 'application/vnd.apple.mpegurl', fs.readFileSync(path.join(MEDIA, 'index.m3u8')));
@@ -107,10 +119,10 @@ const server = http.createServer((req, res) => {
   await page.fill('input[name="pass"]', PASS);
   await page.click('.pl-form [type="submit"]');
   await page.waitForSelector('.pl-form form', { state: 'detached' });
-  await page.waitForFunction(() => /3 live channels · 1 movies · account until/.test(document.querySelector('#panel .country-head p').textContent));
+  await page.waitForFunction(() => /3 live channels · 1 movies · 1 series · account until/.test(document.querySelector('#panel .country-head p').textContent));
   const cats = await page.$$eval('#panel h2', (h) => h.map((x) => x.textContent));
-  assert.deepStrictEqual(cats, ['Live TV · 2 categories', 'Movies · 1 categories']);
-  console.log('ok  Xtream login: wrong password refused clearly; right one shows 3 channels in 2 categories, 1 movie, expiry date');
+  assert.deepStrictEqual(cats, ['Live TV · 2 categories', 'Movies · 1 categories', 'Series · 1 categories']);
+  console.log('ok  Xtream login: wrong password refused clearly; right one shows 3 channels in 2 categories, 1 movie, 1 series, expiry date');
 
   // 3. A channel plays over plain http, and the address bar never shows the login.
   await page.click('#panel .tile:has-text("News")');
@@ -124,9 +136,9 @@ const server = http.createServer((req, res) => {
 
   // 4. RB flips to the next channel in the category.
   await page.keyboard.press('ArrowDown');
-  await page.waitForFunction(() => document.getElementById('ch-name').textContent === 'Test News 2');
+  await page.waitForFunction(() => /^102\s+Test News 2$/.test(document.getElementById('ch-name').textContent));
   await playing();
-  console.log('ok  next channel (Test News 2) plays');
+  console.log('ok  next channel plays, shown with the provider\'s number (102 Test News 2)');
 
   // 5. A movie seeks with the D-pad and shows its time.
   await toTab();
@@ -185,6 +197,61 @@ const server = http.createServer((req, res) => {
   await page.waitForSelector('.pl-form form', { state: 'detached' });
   assert.strictEqual((await page.evaluate(() => chrome.storage.local.get('myPlaylists'))).myPlaylists.length, 2);
   console.log('ok  delete asks for a second press, then removes the playlist');
+
+  // 9. Series: category ▸ show ▸ seasons ▸ episode plays.
+  const toPlaylist = async () => {
+    await toTab();
+    for (let i = 0; i < 4 && !(await page.$('text=+ Add playlist')); i++) await page.click('#panel .country-head .pill:has-text("←")');
+    await page.click('#panel .tile:has-text("Test IPTV")');
+    await page.waitForSelector('#panel .tile:has-text("Dramas")');
+  };
+  await toPlaylist();
+  await page.click('#panel .tile:has-text("Dramas")');
+  await page.click('#panel .tile:has-text("Test Show")');
+  await page.waitForFunction(() => /1 season · 2 episodes/.test(document.querySelector('#panel .country-head p').textContent));
+  assert.deepStrictEqual(await page.$$eval('#panel h2', (h) => h.map((x) => x.textContent)), ['Season 1 (2)']);
+  await page.click('#panel .tile:has-text("Second")');
+  await page.waitForURL(/player\.html/);
+  await page.waitForFunction(() => document.querySelector('video').currentTime > 1, null, { timeout: 20000 });
+  assert.strictEqual(await page.textContent('#ch-name'), 'Second');
+  console.log('ok  series: Dramas ▸ Test Show ▸ Season 1 (2 episodes) ▸ "Second" plays');
+
+  // 10. Movies resume where you stopped (earlier steps left a spot; start clean).
+  await page.evaluate(() => chrome.storage.local.remove('vodSpots'));
+  await toPlaylist();
+  await page.click('#panel .tile:has-text("Films")');
+  await page.click('#panel .tile:has-text("Test Movie")');
+  await page.waitForURL(/player\.html/);
+  await page.waitForFunction(() => document.querySelector('video').currentTime > 1, null, { timeout: 20000 });
+  await page.keyboard.press('ArrowRight'); // +30 s: well before the end (the last 30 s don't resume)
+  await page.waitForFunction(() => document.querySelector('video').currentTime > 28);
+  await page.keyboard.press('Escape'); // back to the launcher, saving the spot
+  await page.waitForURL(/launcher\.html/);
+  await page.waitForTimeout(500);
+  await page.click('#panel .tile:has-text("Test Movie")');
+  await page.waitForURL(/player\.html/);
+  await page.waitForFunction(() => /Resumed at/.test(document.getElementById('status').textContent), null, { timeout: 20000 });
+  assert.ok(await page.evaluate(() => document.querySelector('video').currentTime) > 27, 'resumed past 27 s');
+  console.log('ok  movie resumes where you stopped ("Resumed at 0:3x")');
+
+  // 11. Now / next from the provider's guide on live channels.
+  await toPlaylist();
+  await page.click('#panel .tile:has-text("News")');
+  await page.click('#panel .tile:has-text("Test News 2")');
+  await page.waitForURL(/player\.html/);
+  await page.waitForFunction(() => !document.getElementById('ch-epg').hidden, null, { timeout: 15000 });
+  const epg = await page.textContent('#ch-epg');
+  assert.ok(/Now.*Morning Show/.test(epg) && /Next.*Lunch News/.test(epg), epg);
+  console.log('ok  live channel shows Now: Morning Show / Next: Lunch News from the provider');
+
+  // 12. The TV tab has your playlist as a lineup, with the provider's channel numbers.
+  await page.goto(`chrome-extension://${EXT_ID}/launcher.html`);
+  await page.click('.tab[data-tab="tv"]');
+  await page.click('.tv-pills .pill:has-text("Test IPTV")');
+  await page.waitForFunction(() => document.querySelectorAll('#panel .tile.tv').length === 3);
+  const tv = await page.$$eval('#panel .tile.tv', (t) => t.map((x) => `${x.querySelector('.ch-num').textContent} ${x.querySelector('.name').textContent}`));
+  assert.deepStrictEqual(tv, ['101 Test News', '102 Test News 2', '201 Test Sport']);
+  console.log('ok  TV tab: "📺 Test IPTV" lineup with the provider\'s numbers (101, 102, 201)');
 
   await ctx.close();
   server.close();

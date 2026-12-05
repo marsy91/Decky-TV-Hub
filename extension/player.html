@@ -17,12 +17,15 @@
       <div>
         <div id="ch-name" class="ch-name">—</div>
         <div id="ch-meta" class="ch-meta"></div>
+        <div id="ch-epg" class="ch-epg" hidden></div>
       </div>
       <span class="live-dot" id="live">LIVE</span>
     </div>
     <div class="osd-bottom">
       <span class="vod-only"><b>◀ / ▶</b> −10 s / +30 s</span>
       <span><b>LB / RB</b> channel</span>
+      <span class="live-only"><b>X</b> guide</span>
+      <span class="live-only"><b>◀</b> last channel</span>
       <span><b>A</b> play / pause</span>
       <span><b>LT / RT</b> volume</span>
       <span><b>Y</b> info</span>
@@ -33,6 +36,12 @@
   </div>
 
   <div id="status" class="status" hidden></div>
+
+  <!-- Channel guide (X): the current lineup over the picture -->
+  <div id="guide" class="guide" hidden>
+    <div class="guide-head"><b id="guide-title">Channels</b><span>A watch · Y ★ favourite · LB / RB page · B close</span></div>
+    <ol id="guide-list"></ol>
+  </div>
 
   <script src="nav.js"></script>
   <script src="vendor/hls.min.js"></script>

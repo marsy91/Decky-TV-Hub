@@ -181,8 +181,9 @@
       },
       {
         "name": "TV5MONDE",
-        "url": "https://www.tv5monde.com/",
-        "note": "Francophone · monde"
+        "url": "https://www.youtube.com/@TV5MONDE/live",
+        "note": "En direct · YouTube",
+        "live": true
       }
     ]
   }

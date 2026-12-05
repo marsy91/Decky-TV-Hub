@@ -6,6 +6,7 @@ window.DVTabs = window.DVTabs || [];
   let playlists = [];
   let view = { pl: null, sec: null, group: null }; // where you are
   const data = {};   // playlist id -> loaded data, 'loading', or { error }
+  const shows = {};  // series id -> info, 'loading', or { error }
   const MAX_TILES = 400;
 
   const saveView = () => chrome.storage.local.set({ playlistsView: view }).catch(() => {});
@@ -29,8 +30,8 @@ window.DVTabs = window.DVTabs || [];
     return h;
   }
 
-  function open(api, pl, sec = null, group = null) {
-    view = { pl, sec, group };
+  function open(api, pl, sec = null, group = null, show = null) {
+    view = { pl, sec, group, show };
     saveView();
     api.render();
   }
@@ -76,6 +77,7 @@ window.DVTabs = window.DVTabs || [];
     const status = !d || d === 'loading' ? 'Loading your playlist…'
       : d.error ? `Couldn't load it: ${d.error}.`
         : [`${fmtNum(d.live.length)} live channels`, d.movies.length ? `${fmtNum(d.movies.length)} movies` : '',
+          (d.series || []).length ? `${fmtNum(d.series.length)} series` : '',
           d.expires ? 'account until ' + new Date(d.expires).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }) : '']
           .filter(Boolean).join(' · ');
     head(api, pl.name, status, [
@@ -92,12 +94,12 @@ window.DVTabs = window.DVTabs || [];
       return;
     }
     if (d.error) return;
-    for (const [sec, items, glyph, title] of [['live', d.live, '📡', 'Live TV'], ['movies', d.movies, '🎬', 'Movies']]) {
+    for (const [sec, items, glyph, title] of [['live', d.live, '📡', 'Live TV'], ['movies', d.movies, '🎬', 'Movies'], ['series', d.series || [], '🎞', 'Series']]) {
       if (!items.length) continue;
       const g = document.createElement('div');
       g.className = 'grid compact';
       for (const [group, list] of P().groups(items)) {
-        const b = api.makeTile({ name: group, glyph, note: `${fmtNum(list.length)} ${sec === 'live' ? 'channels' : 'movies'}` }, 'cat');
+        const b = api.makeTile({ name: group, glyph, note: `${fmtNum(list.length)} ${sec === 'live' ? 'channels' : sec}` }, 'cat');
         b.addEventListener('click', () => open(api, pl.id, sec, group));
         g.appendChild(b);
       }
@@ -109,6 +111,7 @@ window.DVTabs = window.DVTabs || [];
   function renderGroup(api, pl) {
     const d = data[pl.id];
     if (!d || d === 'loading' || d.error) { load(api, pl); renderPlaylist(api, pl); return; }
+    if (view.sec === 'series') { renderSeriesGroup(api, pl, d); return; }
     const items = (view.sec === 'movies' ? d.movies : d.live).filter((it) => it.group === view.group);
     head(api, `${pl.name} · ${view.group}`,
       `${fmtNum(items.length)} ${view.sec === 'movies' ? 'movies' : 'channels'} · A to watch · X to add to Multiview`,
@@ -121,7 +124,7 @@ window.DVTabs = window.DVTabs || [];
         'cat channel');
       b.chData = { name: it.name, url: it.url, logo: it.logo || '', country: pl.name };
       b.addEventListener('click', async () => {
-        await chrome.storage.session.set({ 'worldtv:list': { name: label, source: 'Playlist', channels: items } });
+        await chrome.storage.session.set({ 'worldtv:list': { name: label, code: 'pl:' + pl.id, source: 'Playlist', channels: items } });
         api.openUrl(chrome.runtime.getURL('player.html') + '?i=' + i);
       });
       g.appendChild(b);
@@ -132,6 +135,61 @@ window.DVTabs = window.DVTabs || [];
       p.className = 'footnote';
       p.textContent = `Showing the first ${MAX_TILES} of ${fmtNum(items.length)}. Press View to search the rest.`;
       api.panel.appendChild(p);
+    }
+    api.restorePlace();
+  }
+
+  // ---------- series ----------
+  function renderSeriesGroup(api, pl, d) {
+    const items = (d.series || []).filter((it) => it.group === view.group);
+    head(api, `${pl.name} · ${view.group}`, `${fmtNum(items.length)} series · A to see the episodes`,
+      [[`← ${pl.name}`, () => open(api, pl.id)]]);
+    const g = document.createElement('div');
+    g.className = 'grid compact';
+    items.slice(0, MAX_TILES).forEach((it) => {
+      const b = api.makeTile({ name: it.name, logo: it.logo, note: 'Series' }, 'cat');
+      b.dataset.series = it.seriesId;
+      b.addEventListener('click', () => open(api, pl.id, 'series', view.group, it.seriesId));
+      g.appendChild(b);
+    });
+    api.section(view.group, g);
+    api.restorePlace();
+  }
+
+  function renderShow(api, pl) {
+    const id = view.show;
+    const d = data[pl.id];
+    const meta = d && d.series ? d.series.find((s) => s.seriesId === id) : null;
+    const info = shows[id];
+    const title = (meta && meta.name) || (info && info.name) || 'Series';
+    head(api, title, !info || info === 'loading' ? 'Loading episodes…' : info.error ? `Couldn't load the episodes: ${info.error}.`
+      : `${info.seasons.length} season${info.seasons.length === 1 ? '' : 's'} · ${fmtNum(info.seasons.reduce((n, s) => n + s[1].length, 0))} episodes · A to watch`,
+    [[`← ${view.group || pl.name}`, () => open(api, pl.id, 'series', view.group)]]);
+    if (!info || info.error) {
+      shows[id] = 'loading';
+      P().seriesInfo(pl.id, id).then((v) => { shows[id] = v; }, (e) => { shows[id] = { error: e.message || 'failed' }; })
+        .then(() => { if (api.currentTabId === 'playlists' && view.show === id) api.render(); });
+    }
+    if (!info || info === 'loading' || info.error) return;
+    if (info.plot || (meta && meta.plot)) {
+      const p = document.createElement('p');
+      p.className = 'footnote';
+      p.textContent = info.plot || meta.plot;
+      api.panel.appendChild(p);
+    }
+    for (const [season, eps] of info.seasons) {
+      const g = document.createElement('div');
+      g.className = 'grid row';
+      eps.forEach((ep, i) => {
+        const b = api.makeTile({ name: ep.name, logo: ep.logo || (meta && meta.logo), note: `S${season} · E${ep.ep}`,
+          url: window.WorldTV.channelLink({ ...ep, name: `${title} · ${ep.name}` }, pl.name) }, 'cat');
+        b.addEventListener('click', async () => {
+          await chrome.storage.session.set({ 'worldtv:list': { name: `${title} · Season ${season}`, code: 'pl:' + pl.id, source: 'Series', channels: eps } });
+          api.openUrl(chrome.runtime.getURL('player.html') + '?i=' + i);
+        });
+        g.appendChild(b);
+      });
+      api.section(`Season ${season} (${eps.length})`, g);
     }
     api.restorePlace();
   }
@@ -244,10 +302,11 @@ window.DVTabs = window.DVTabs || [];
     },
     render(api) {
       const pl = current();
-      if (!pl) { view = { pl: null, sec: null, group: null }; renderList(api); } else if (view.group) renderGroup(api, pl); else renderPlaylist(api, pl);
+      if (!pl) { view = { pl: null, sec: null, group: null }; renderList(api); } else if (view.show) renderShow(api, pl); else if (view.group) renderGroup(api, pl); else renderPlaylist(api, pl);
     },
     onBack(api) {
-      if (view.group) open(api, view.pl);
+      if (view.show) open(api, view.pl, 'series', view.group);
+      else if (view.group) open(api, view.pl);
       else if (view.pl) open(api, null);
     },
     hints() {

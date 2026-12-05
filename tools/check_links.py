@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Checks every link in extension/catalog.json.
+"""Checks every built-in link: extension/catalog.json, Local TV lists
+(extension/data/local-presets.json) and Home headline feeds (home-tab.js).
 
     python3 tools/check_links.py
 
@@ -19,7 +20,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-CATALOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "extension", "catalog.json")
+EXT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "extension")
+CATALOG = os.path.join(EXT, "catalog.json")
 
 
 def check(item):
@@ -42,6 +44,10 @@ def check(item):
 
     if re.search(r"geo-?restrict|outside[- ]the[- ]uk|not available in your (country|region)", final + body[:20000], re.I):
         return "GEO", final
+    if item.get("feed"):
+        if re.search(r"<(rss|feed|rdf:RDF)[\s>]", body[:5000]) and "<item" in body or "<entry" in body:
+            return "OK", ""
+        return "FAIL", "not a news feed any more"
     if item.get("live"):
         if re.search(r'"isLiveNow":true|"isLive":true', body):
             return "LIVE", ""
@@ -53,6 +59,15 @@ def main():
     with open(CATALOG, encoding="utf-8") as f:
         catalog = json.load(f)
     items = [(tab["title"], it) for tab in catalog["tabs"] for sec in tab["sections"] for it in sec["items"]]
+    with open(os.path.join(EXT, "data", "local-presets.json"), encoding="utf-8") as f:
+        items += [("Local TV " + code, it) for code, p in json.load(f).items() for it in p["items"]]
+    with open(os.path.join(EXT, "home-tab.js"), encoding="utf-8") as f:
+        home = f.read()
+    feeds = home[home.index("FEEDS"):]
+    for url in dict.fromkeys(re.findall(r"https?://[^'\"\s]+", feeds[:feeds.index("};")])):
+        items.append(("Home feed", {"name": url.split("/")[2], "url": url, "feed": True}))
+    seen = set()
+    items = [t for t in items if not (t[1]["url"] in seen or seen.add(t[1]["url"]))]
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(lambda t: check(t[1]), items))
     failed = 0

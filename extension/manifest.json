@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Decky TV Hub",
-  "version": "2.2.0",
+  "version": "2.5.0",
   "description": "Controller-first TV and video launcher for Steam Deck Gaming Mode: local and world live TV, Multiview, cloud gaming and always-on pop-up and ad blocking.",
   "icons": {
     "16": "icons/icon-16.png",

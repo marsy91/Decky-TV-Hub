@@ -36,3 +36,25 @@ body.player .bg-grid, body.player .bg-scan { display: none; }
 body:not(.vod) .vod-only { display: none; }
 body.vod .live-dot::before { display: none; }
 body.vod .live-dot { letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+
+/* Now / next (Xtream playlists) */
+.ch-epg { font: 500 13px/1.5 var(--mono); color: #cfefff; margin-top: 4px; letter-spacing: .04em; }
+.ch-epg b { color: var(--cyan); font-weight: 700; margin-right: 6px; }
+body.vod .live-only { display: none; }
+
+/* Channel guide */
+.guide { position: fixed; top: 0; bottom: 0; left: 0; width: min(560px, 92vw); display: flex; flex-direction: column;
+  background: rgba(3, 8, 16, .94); border-right: 1px solid var(--cyan); box-shadow: 0 0 40px rgba(0, 229, 255, .2); z-index: 5; }
+.guide[hidden] { display: none; }
+.guide-head { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 12px; border-bottom: 1px solid rgba(0, 229, 255, .25);
+  font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.guide-head b { font: 900 18px/1 var(--display); color: var(--cyan); letter-spacing: .12em; }
+#guide-list { list-style: none; margin: 0; padding: 6px 0; overflow-y: auto; flex: 1; }
+#guide-list li { display: flex; align-items: center; gap: 12px; padding: 8px 20px; font: 700 16px/1.2 var(--display); letter-spacing: .04em; color: var(--text); }
+#guide-list li .n { width: 3.2em; text-align: right; color: var(--cyan); font-variant-numeric: tabular-nums; }
+#guide-list li img { width: 34px; height: 34px; object-fit: contain; background: rgba(255, 255, 255, .06); }
+#guide-list li .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#guide-list li .tag { font: 700 10px/1 var(--mono); letter-spacing: .12em; color: #ffd27a; }
+#guide-list li.dead { opacity: .45; }
+#guide-list li.now .nm::after { content: "  ▶"; color: var(--magenta); }
+#guide-list li.sel { background: rgba(0, 229, 255, .18); box-shadow: inset 4px 0 0 var(--cyan); }

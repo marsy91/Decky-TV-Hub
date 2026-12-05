@@ -74,5 +74,48 @@
     return chrome.runtime.getURL('player.html') + '?' + p.toString();
   }
 
-  window.WorldTV = { playlistUrl, parseM3U, loadCountry, channelLink };
+  // Is this stream answering? A quick look at its address (not playing it):
+  // an HLS playlist must come back as one; anything else just has to answer.
+  async function probe(url, ms = 6000) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ms);
+    try {
+      const res = await fetch(url, { signal: ctl.signal, cache: 'no-store', credentials: 'omit' });
+      if (!res.ok) return false;
+      if (/\.m3u8?(\?|$)/i.test(url) || /mpegurl/i.test(res.headers.get('content-type') || '')) {
+        return /#EXTM3U/i.test((await res.text()).slice(0, 4096));
+      }
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      clearTimeout(timer);
+      ctl.abort();
+    }
+  }
+
+  // Check many channels, 8 at a time; marks offline ones for a day (World TV's
+  // "Recently offline", the TV tab's OFFLINE badge, and the player skips them).
+  async function checkAll(channels, onProgress) {
+    const urls = [...new Set(channels.map((c) => c.url))];
+    const result = {};
+    let done = 0;
+    const queue = urls.slice();
+    const worker = async () => {
+      while (queue.length) {
+        const u = queue.shift();
+        result[u] = await probe(u);
+        done++;
+        if (onProgress) onProgress(done, urls.length);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(8, urls.length) }, worker));
+    const { worldtvDead } = await chrome.storage.local.get({ worldtvDead: {} });
+    for (const [u, ok] of Object.entries(result)) { if (ok) delete worldtvDead[u]; else worldtvDead[u] = Date.now(); }
+    await chrome.storage.local.set({ worldtvDead });
+    const bad = Object.values(result).filter((ok) => !ok).length;
+    return { ok: urls.length - bad, bad, dead: worldtvDead };
+  }
+
+  window.WorldTV = { playlistUrl, parseM3U, loadCountry, channelLink, probe, checkAll };
 })();

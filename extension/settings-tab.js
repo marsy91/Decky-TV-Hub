@@ -151,8 +151,16 @@ window.DVTabs = window.DVTabs || [];
         click: async () => { await setPrefs({ subs: k }); api.toast(`Subtitles: ${label}`); rerender(api); },
       })));
 
+    heading(api, 'TV');
+    row(api, 'When the app starts', prefs.tvStart
+      ? 'Opens straight onto the last channel you watched in the TV tab, like switching on a TV. B takes you to the launcher.'
+      : 'Opens the launcher. Choose "Last TV channel" to switch on straight onto the channel you watched last in the TV tab.', [
+      { label: 'Launcher', on: !prefs.tvStart, click: async () => { await setPrefs({ tvStart: false }); api.toast('The app opens on the launcher'); rerender(api); } },
+      { label: '📺 Last TV channel', on: !!prefs.tvStart, click: async () => { await setPrefs({ tvStart: true }); api.toast('The app opens on your last TV channel'); rerender(api); } },
+    ]);
+
     heading(api, 'Home & phone');
-    row(api, 'Your countries', `${countriesAuto ? '📍 Automatic (where you are): ' : ''}${myCountryNames || '—'}. World TV favourites, Local TV and headlines follow these.`, [{
+    row(api, 'Your countries', `${countriesAuto ? '📍 Automatic (where you are): ' : ''}${myCountryNames || '—'}. The TV tab, World TV favourites, Local TV and headlines follow these.`, [{
       label: '⚙ Choose countries', id: 'choose-countries',
       click: () => window.DVCountries.openPicker(api, async () => { await getPrefs(); rerender(api); }),
     }]);

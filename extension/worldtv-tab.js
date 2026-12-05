@@ -89,6 +89,23 @@ window.DVTabs = window.DVTabs || [];
     back.textContent = '← All countries';
     back.addEventListener('click', () => { country = null; save(); api.render(); });
     head.appendChild(mvButton(api));
+    if (Array.isArray(channels) && channels.length) {
+      // Test every stream now; offline ones move to "Recently offline".
+      const check = document.createElement('button');
+      check.className = 'pill';
+      check.id = 'wt-check';
+      check.textContent = '✓ Check channels';
+      check.addEventListener('click', async () => {
+        if (check.disabled) return;
+        check.disabled = true;
+        const code = country;
+        const r = await window.WorldTV.checkAll(channels, (d, t) => { check.textContent = `Checking ${d}/${t}…`; });
+        dead = r.dead;
+        api.toast(`${r.ok} channels working, ${r.bad} offline`);
+        if (api.currentTabId === 'world' && country === code) api.render();
+      });
+      head.appendChild(check);
+    }
     head.appendChild(back);
     api.panel.appendChild(head);
     const status = head.querySelector('#wt-status');

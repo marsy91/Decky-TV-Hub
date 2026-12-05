@@ -557,6 +557,8 @@
     const items = [];
     const add = (label, fn, cls) => items.push({ label, fn, cls });
     add('▶  Open', () => el.click(), 'primary');
+    // Tabs can add their own entries (e.g. TV favourites): el.extraOptions() -> [{ label, fn }].
+    if (typeof el.extraOptions === 'function') el.extraOptions().forEach((o) => add(o.label, o.fn, o.cls));
     if (url && mvItemFor(el)) add(inMv((mvItemFor(el) || {}).url) ? '▦  Remove from Multiview' : '▦  Add to Multiview', () => mvToggle(el));
     if (mvList.length) add(`▦  Open Multiview (${mvList.length})`, () => openUrl(chrome.runtime.getURL('multiview.html')));
     if (i < 0 && url && !sites.some((s) => s.url === url)) add('＋  Add to My sites', () => pinItem(name, url));
