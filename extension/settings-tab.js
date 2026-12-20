@@ -50,6 +50,26 @@ window.DVTabs = window.DVTabs || [];
     return box;
   }
 
+  // Sound test: a 1-second two-note tone through the normal audio path.
+  let toneCtx = null;
+  function testTone() {
+    try {
+      toneCtx = toneCtx || new AudioContext();
+      toneCtx.resume();
+      const t = toneCtx.currentTime;
+      [[523, 0], [784, 0.45]].forEach(([f, at]) => {
+        const o = toneCtx.createOscillator(), g = toneCtx.createGain();
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + at);
+        g.gain.exponentialRampToValueAtTime(0.2, t + at + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + at + 0.45);
+        o.connect(g).connect(toneCtx.destination);
+        o.start(t + at); o.stop(t + at + 0.5);
+      });
+      return true;
+    } catch (_) { return false; }
+  }
+
   function heading(api, text) {
     const h = document.createElement('h2');
     h.textContent = text;
@@ -129,6 +149,9 @@ window.DVTabs = window.DVTabs || [];
     row(api, 'UI sounds', 'Soft clicks when you move and select in the launcher.', [
       { label: 'On', on: !!prefs.sounds, click: async () => { await setPrefs({ sounds: true }); api.toast('UI sounds on'); rerender(api); } },
       { label: 'Off', on: !prefs.sounds, click: async () => { await setPrefs({ sounds: false }); api.toast('UI sounds off'); rerender(api); } },
+    ]);
+    row(api, 'Sound test', 'Plays a short tone. Silent? In Desktop Mode, play something here and run: python3 ~/Applications/decky-tv-hub/sound.py check', [
+      { label: '🔊 Play tone', click: () => { api.toast(testTone() ? 'Playing a tone…' : 'Couldn\'t play sound'); } },
     ]);
     row(api, 'Look', 'Neon: grid, scanlines and glow. Clean: calmer, flat and quieter.', [
       { label: 'Neon', on: prefs.look !== 'clean', click: async () => { await setPrefs({ look: 'neon' }); rerender(api); } },

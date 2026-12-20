@@ -47,6 +47,8 @@ The installer installs Chromium and its video codecs from Flathub (for your user
 
 **If it opens on an error page:** some Chromium versions ignore extensions loaded from the command line. In Desktop Mode, open Chromium ▸ `chrome://extensions` ▸ turn on **Developer mode** ▸ **Load unpacked** ▸ pick `~/Applications/decky-tv-hub/extension`. You only need to do this once.
 
+**No sound?** PipeWire remembers each app's volume, so if Chromium was ever muted (in the Desktop Mode mixer, for example) every video plays silently. The launcher now unmutes the app's own sound when it starts, so first run `install.sh` again. Still silent? Use **Settings ▸ Sound test**, and in Desktop Mode play something in the app, then run `python3 ~/Applications/decky-tv-hub/sound.py check` in Konsole and include its output in your bug report.
+
 ## Controls
 
 | Input | Launcher | On a website |

@@ -37,12 +37,18 @@ mkdir -p "$APP_DIR"
 rm -rf "$APP_DIR/extension"
 cp -r "$SRC/extension" "$APP_DIR/extension"
 
-# 3. Let the browser see the controller and read the extension folder
-flatpak override --user --filesystem=/run/udev:ro --filesystem="$APP_DIR":ro "$BROWSER"
+cp "$SRC/tools/sound.py" "$APP_DIR/sound.py"
+chmod +x "$APP_DIR/sound.py"
 
-# 4. Launcher script (opens the launcher page full screen)
+# 3. Let the browser see the controller, read the extension folder and play sound
+#    (sound access is Chromium's default; this restores it if it was ever removed).
+flatpak override --user --filesystem=/run/udev:ro --filesystem="$APP_DIR":ro --socket=pulseaudio "$BROWSER"
+
+# 4. Launcher script (opens the launcher page full screen). sound.py unmutes
+#    Chromium's sound if PipeWire remembers it as muted (see tools/sound.py).
 cat > "$APP_DIR/launch.sh" <<EOF
 #!/usr/bin/env bash
+python3 "$APP_DIR/sound.py" watch \$\$ >/dev/null 2>&1 &
 exec flatpak run $BROWSER \\
   --kiosk --start-fullscreen --no-first-run --noerrdialogs \\
   --force-device-scale-factor=1.25 \\
@@ -102,4 +108,5 @@ else
 fi
 echo "  New artwork shows after Steam restarts (switching to Gaming Mode does that)."
 echo "  In Gaming Mode, set its controller layout to 'Gamepad with Mouse Trackpad'."
+echo "  No sound? Play something in the app, then run: python3 $APP_DIR/sound.py check"
 echo "  If the app opens on an error page, see 'If the app opens on an error page' in README.md."
